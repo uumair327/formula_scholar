@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Formula Scholar",
+  "appName": "Formaira",
   "@appName": {
     "description": "The application name"
   },
@@ -453,11 +453,11 @@
   "validationRequired": "This field is required",
   "aboutApp": "About",
   "aboutAppSubtitle": "App info, licenses & legal",
-  "aboutAppTitle": "About Formula Scholar",
+  "aboutAppTitle": "About Formaira",
   "aboutAppTagline": "Master every formula with confidence",
   "aboutDeveloperSection": "Developer",
-  "aboutDeveloperName": "Formula Scholar Team",
-  "aboutDeveloperEmail": "support@formulascholar.app",
+  "aboutDeveloperName": "Formaira Team",
+  "aboutDeveloperEmail": "support@formaira.app",
   "aboutLegalSection": "Legal & Compliance",
   "aboutOpenSourceLicenses": "Open Source Licenses",
   "aboutOpenSourceDesc": "View third-party software licenses",
@@ -465,7 +465,7 @@
   "aboutTermsDesc": "Rules for using this app",
   "aboutRateApp": "Rate This App",
   "aboutRateDesc": "Help us improve with your feedback",
-  "aboutShareApp": "Share Formula Scholar",
+  "aboutShareApp": "Share Formaira",
   "aboutShareDesc": "Tell your friends about this app",
   "myBookmarks": "My Formula Vault",
   "studyPlannerSubtitle": "Plan and track your study sessions",

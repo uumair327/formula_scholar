@@ -1,0 +1,8 @@
+# Key properties for Google Play Store release signing
+# Copy this file to 'android/key.properties' and fill in your keystore credentials
+# DO NOT commit android/key.properties to public git repositories!
+
+keyAlias=upload
+keyPassword=your_key_password
+storeFile=app/release.keystore
+storePassword=your_store_password

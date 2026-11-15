@@ -23,13 +23,17 @@ class AboutAppPage extends StatelessWidget {
           '1.0.0', // Should ideally come from package_info_plus, but 1.0.0 is fine for now
       applicationIcon: Padding(
         padding: const EdgeInsets.all(AppDimensions.paddingMD),
-        child: Icon(
-          LucideIcons.sparkles,
-          size: 48,
-          color: Theme.of(context).colorScheme.primary,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.asset(
+            'assets/icon/app-icon.png',
+            width: 48,
+            height: 48,
+            fit: BoxFit.cover,
+          ),
         ),
       ),
-      applicationLegalese: '© ${DateTime.now().year} Formula Scholar Team',
+      applicationLegalese: '© ${DateTime.now().year} Formaira Team',
     );
   }
 
@@ -64,11 +68,28 @@ class AboutAppPage extends StatelessWidget {
                   child: Center(
                     child: Column(
                       children: [
-                        AppIconCircle(
-                          icon: LucideIcons.sparkles,
-                          size: 80,
-                          backgroundColor: colorScheme.primaryContainer,
-                          iconColor: colorScheme.primary,
+                        Container(
+                          width: 88,
+                          height: 88,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(22),
+                            boxShadow: [
+                              BoxShadow(
+                                color: colorScheme.shadow.withValues(alpha: 0.1),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(22),
+                            child: Image.asset(
+                              'assets/icon/app-icon.png',
+                              width: 88,
+                              height: 88,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: AppDimensions.paddingLG),
                         Text(

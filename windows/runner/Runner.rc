@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.formulascholar" "\0"
-            VALUE "FileDescription", "formula_scholar" "\0"
+            VALUE "CompanyName", "in.umairansari" "\0"
+            VALUE "FileDescription", "Formaira" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "formula_scholar" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.formulascholar. All rights reserved." "\0"
-            VALUE "OriginalFilename", "formula_scholar.exe" "\0"
-            VALUE "ProductName", "formula_scholar" "\0"
+            VALUE "InternalName", "Formaira" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Formaira Team. All rights reserved." "\0"
+            VALUE "OriginalFilename", "Formaira.exe" "\0"
+            VALUE "ProductName", "Formaira" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

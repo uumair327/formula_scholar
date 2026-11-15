@@ -56,7 +56,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAI-_T9Yg9aTE7-1gHutcB8G8SHkI2GmPs',
-    appId: '1:908985900149:android:3a3df19ac54bfe53daac3c',
+    appId: '1:908985900149:android:97db5a8541ae416fdaac3c',
     messagingSenderId: '908985900149',
     projectId: 'formula-scholar',
     databaseURL: 'https://formula-scholar-default-rtdb.asia-southeast1.firebasedatabase.app',
@@ -65,14 +65,14 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDsgjngaMDTBceijUJGenUszLFK_3P5IqU',
-    appId: '1:908985900149:ios:a4705cc9065cf60bdaac3c',
+    appId: '1:908985900149:ios:dfdc7b09da1df30fdaac3c',
     messagingSenderId: '908985900149',
     projectId: 'formula-scholar',
     databaseURL: 'https://formula-scholar-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'formula-scholar.firebasestorage.app',
-    androidClientId: '908985900149-50cs5n4tv13dmjm0m0a98jnqjuse4fj2.apps.googleusercontent.com',
-    iosClientId: '908985900149-3bo0aucq834g701hicf193p3avhpua3r.apps.googleusercontent.com',
-    iosBundleId: 'com.glimfo.formulascholar',
+    androidClientId: '908985900149-1qskf0chfhooji8vkneeiuafq26rdb18.apps.googleusercontent.com',
+    iosClientId: '908985900149-i2pnr6oqlv3n3t5svcl5q6i5a3j4hs1k.apps.googleusercontent.com',
+    iosBundleId: 'in.umairansari.formaira',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

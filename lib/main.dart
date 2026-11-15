@@ -289,7 +289,7 @@ class _FormulaScholarAppState extends State<FormulaScholarApp>
               );
 
               return MaterialApp.router(
-                title: 'Formula Scholar',
+                title: 'Formaira',
                 debugShowCheckedModeBanner: false,
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,

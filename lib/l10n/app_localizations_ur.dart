@@ -9,7 +9,7 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
-  String get appName => 'فارمولا اسکالر';
+  String get appName => 'فارمیرا';
 
   @override
   String get dashboardHeroBadge => 'CBSE نصاب • جماعت 9';
@@ -1298,7 +1298,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get aboutAppSubtitle => 'App info, licenses & legal';
 
   @override
-  String get aboutAppTitle => 'About Formula Scholar';
+  String get aboutAppTitle => 'About Formaira';
 
   @override
   String get aboutAppTagline => 'Master every formula with confidence';
@@ -1307,10 +1307,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get aboutDeveloperSection => 'Developer';
 
   @override
-  String get aboutDeveloperName => 'Formula Scholar Team';
+  String get aboutDeveloperName => 'Formaira Team';
 
   @override
-  String get aboutDeveloperEmail => 'support@formulascholar.app';
+  String get aboutDeveloperEmail => 'support@formaira.app';
 
   @override
   String get aboutLegalSection => 'Legal & Compliance';
@@ -1334,7 +1334,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get aboutRateDesc => 'Help us improve with your feedback';
 
   @override
-  String get aboutShareApp => 'Share Formula Scholar';
+  String get aboutShareApp => 'Share Formaira';
 
   @override
   String get aboutShareDesc => 'Tell your friends about this app';

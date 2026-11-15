@@ -9,9 +9,11 @@ class WidgetSyncService {
   
   static const String iOSStreakWidgetName = 'StreakCalendarWidget';
   static const String androidStreakWidgetName = 'StreakWidgetProvider';
+  static const String qualifiedAndroidStreakWidgetName = 'in.umairansari.formaira.StreakWidgetProvider';
 
   static const String iOSPlannerWidgetName = 'StudyPlannerWidget';
   static const String androidPlannerWidgetName = 'PlannerWidgetProvider';
+  static const String qualifiedAndroidPlannerWidgetName = 'in.umairansari.formaira.PlannerWidgetProvider';
 
   static Future<void> initialize() async {
     try {
@@ -72,6 +74,7 @@ class WidgetSyncService {
       // Update Android Widget
       await HomeWidget.updateWidget(
         androidName: androidStreakWidgetName,
+        qualifiedAndroidName: qualifiedAndroidStreakWidgetName,
       );
 
       AppLogger.info('WidgetSyncService: Streak widget updated successfully.');
@@ -102,6 +105,7 @@ class WidgetSyncService {
       // Update Android Widget
       await HomeWidget.updateWidget(
         androidName: androidPlannerWidgetName,
+        qualifiedAndroidName: qualifiedAndroidPlannerWidgetName,
       );
 
       AppLogger.info('WidgetSyncService: Planner widget updated successfully.');

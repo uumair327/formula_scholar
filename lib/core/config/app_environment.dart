@@ -9,9 +9,9 @@ enum AppEnvironment {
   String get name {
     switch (this) {
       case AppEnvironment.uat:
-        return 'Formula UAT';
+        return 'Formaira UAT';
       case AppEnvironment.prod:
-        return 'Formula Scholar';
+        return 'Formaira';
     }
   }
 

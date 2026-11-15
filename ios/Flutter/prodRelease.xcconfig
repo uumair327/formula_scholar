@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=prod
-BUNDLE_NAME=Formula Scholar
-BUNDLE_DISPLAY_NAME=Formula Scholar
+BUNDLE_NAME=Formaira
+BUNDLE_DISPLAY_NAME=Formaira

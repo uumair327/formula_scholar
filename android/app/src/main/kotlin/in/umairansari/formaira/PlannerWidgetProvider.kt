@@ -1,4 +1,4 @@
-package com.formulascholar.formula_scholar
+package `in`.umairansari.formaira
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -45,16 +45,16 @@ class PlannerWidgetProvider : HomeWidgetProvider() {
                                     val text = "• $title ($dateStr)"
                                     when (i) {
                                         0 -> {
-                                            setViewVisibility(R.id.tv_task_1, View.VISIBLE)
-                                            setTextViewText(R.id.tv_task_1, text)
+                                             setViewVisibility(R.id.tv_task_1, View.VISIBLE)
+                                             setTextViewText(R.id.tv_task_1, text)
                                         }
                                         1 -> {
-                                            setViewVisibility(R.id.tv_task_2, View.VISIBLE)
-                                            setTextViewText(R.id.tv_task_2, text)
+                                             setViewVisibility(R.id.tv_task_2, View.VISIBLE)
+                                             setTextViewText(R.id.tv_task_2, text)
                                         }
                                         2 -> {
-                                            setViewVisibility(R.id.tv_task_3, View.VISIBLE)
-                                            setTextViewText(R.id.tv_task_3, text)
+                                             setViewVisibility(R.id.tv_task_3, View.VISIBLE)
+                                             setTextViewText(R.id.tv_task_3, text)
                                         }
                                     }
                                 }

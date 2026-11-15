@@ -1,4 +1,4 @@
-package com.formulascholar.formula_scholar
+package `in`.umairansari.formaira
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

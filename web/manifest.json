@@ -1,11 +1,11 @@
 {
-    "name": "formula_scholar",
-    "short_name": "formula_scholar",
+    "name": "Formaira",
+    "short_name": "Formaira",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
+    "background_color": "#FDFDFD",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Formaira — Master Formulas, Concepts, and Daily Streaks.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

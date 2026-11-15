@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=uat
-BUNDLE_NAME=Formula UAT
-BUNDLE_DISPLAY_NAME=Formula UAT
+BUNDLE_NAME=Formaira UAT
+BUNDLE_DISPLAY_NAME=Formaira UAT

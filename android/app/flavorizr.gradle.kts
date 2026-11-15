@@ -8,13 +8,13 @@ android.apply {
     productFlavors {
         create("uat") {
             dimension = "flavor-type"
-            applicationId = "com.formulascholar.formula_scholar"
-            resValue(type = "string", name = "app_name", value = "Formula UAT")
+            applicationId = "in.umairansari.formaira.uat"
+            resValue(type = "string", name = "app_name", value = "Formaira UAT")
         }
         create("prod") {
             dimension = "flavor-type"
-            applicationId = "com.glimfo.formulascholar"
-            resValue(type = "string", name = "app_name", value = "Formula Scholar")
+            applicationId = "in.umairansari.formaira"
+            resValue(type = "string", name = "app_name", value = "Formaira")
         }
     }
 

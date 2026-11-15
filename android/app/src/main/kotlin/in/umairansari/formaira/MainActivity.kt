@@ -1,4 +1,4 @@
-package com.formulascholar.formula_scholar
+package `in`.umairansari.formaira
 
 import io.flutter.embedding.android.FlutterActivity
 
