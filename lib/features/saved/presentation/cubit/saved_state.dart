@@ -99,9 +99,7 @@ class SavedState extends Equatable {
       if (sortByField == 'title') {
         cmp = a.title.toLowerCase().compareTo(b.title.toLowerCase());
       } else {
-        final aDate = a.savedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        final bDate = b.savedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        cmp = aDate.compareTo(bDate);
+        cmp = a.savedAt.compareTo(b.savedAt);
       }
       return sortDirection == SortDirection.desc ? -cmp : cmp;
     });
@@ -139,9 +137,7 @@ class SavedState extends Equatable {
       if (sortByField == 'title' || sortByField == 'chapterName') {
         cmp = a.chapterName.toLowerCase().compareTo(b.chapterName.toLowerCase());
       } else {
-        final aDate = a.savedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        final bDate = b.savedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        cmp = aDate.compareTo(bDate);
+        cmp = a.savedAt.compareTo(b.savedAt);
       }
       return sortDirection == SortDirection.desc ? -cmp : cmp;
     });

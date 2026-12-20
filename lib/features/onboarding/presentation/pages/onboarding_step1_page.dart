@@ -60,12 +60,34 @@ class _OnboardingStep1PageState extends State<OnboardingStep1Page> {
           );
         }
 
+        final selectedStateName = state.selectedState?.name;
+        if (selectedStateName != null &&
+            _stateController.text != selectedStateName) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            if (_stateController.text != selectedStateName) {
+              _stateController.text = selectedStateName;
+            }
+          });
+        } else if (selectedStateName == null &&
+            _stateController.text.isNotEmpty &&
+            state.status == OnboardingStatus.loaded) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _stateController.clear();
+          });
+        }
+
         return OnboardingShell(
           currentStep: 1,
           totalSteps: 4,
           continueLabel: context.l10n.step1Continue,
-          // Only allow continue if at least country is selected
-          onContinue: state.selectedCountry != null ? _onContinue : null,
+          // Require a region when the selected country provides states.
+          onContinue:
+              state.selectedCountry != null &&
+                  (state.states.isEmpty || state.selectedState != null)
+              ? _onContinue
+              : null,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

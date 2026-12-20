@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/core.dart';
-import '../app_mascot.dart';
-import '../mascot_painter.dart';
-import '../mascot_speech_bubble.dart';
 
 class AppErrorState extends StatelessWidget {
   const AppErrorState({

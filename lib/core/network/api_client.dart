@@ -6,16 +6,16 @@ import '../../core/utils/app_logger.dart';
 
 @lazySingleton
 class ApiClient {
-  final http.Client _client;
-  final String _baseUrl;
 
   ApiClient({@Named('baseUrl') required String baseUrl})
       : _client = http.Client(),
         _baseUrl = baseUrl;
+  final http.Client _client;
+  final String _baseUrl;
 
   Future<Map<String, String>> _getHeaders() async {
     // TODO: Integrate with Auth adapter to get Bearer token
-    final token = 'DUMMY_TOKEN';
+    const token = 'DUMMY_TOKEN';
     return {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer $token',

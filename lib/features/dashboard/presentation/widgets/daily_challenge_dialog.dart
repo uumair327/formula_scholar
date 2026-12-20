@@ -3,9 +3,6 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/app_mascot.dart';
-import '../../../../shared/widgets/mascot_painter.dart';
-import '../../../../shared/widgets/mascot_speech_bubble.dart';
 
 class DailyChallengeDialog extends StatelessWidget {
   const DailyChallengeDialog({

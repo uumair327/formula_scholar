@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/widgets.dart';
 
 import '../cubit/search_cubit.dart';
 import '../cubit/search_state.dart';

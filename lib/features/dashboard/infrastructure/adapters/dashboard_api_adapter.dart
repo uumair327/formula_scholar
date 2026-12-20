@@ -1,12 +1,12 @@
-import 'package:injectable/injectable.dart';
 import '../../domain/domain.dart';
 import '../../../../core/core.dart';
 
 // @LazySingleton(as: DashboardDataSourcePort)
 class DashboardApiAdapter implements DashboardDataSourcePort {
-  final ApiClient _apiClient;
-
   DashboardApiAdapter(this._apiClient);
+
+  // ignore: unused_field
+  final ApiClient _apiClient;
 
   @override
   Future<StudyProgress> getStudyProgress() async {

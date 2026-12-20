@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import '../utils/app_logger.dart';
 import 'package:home_widget/home_widget.dart';
 
@@ -66,14 +65,11 @@ class WidgetSyncService {
 
       await HomeWidget.saveWidgetData<String>('streak_data', jsonEncode(payload));
       
-      // Update iOS Widget
+      // Update Native Widgets (single unified call for both Android & iOS)
       await HomeWidget.updateWidget(
-        iOSName: iOSStreakWidgetName,
-      );
-      
-      // Update Android Widget
-      await HomeWidget.updateWidget(
+        name: androidStreakWidgetName,
         androidName: androidStreakWidgetName,
+        iOSName: iOSStreakWidgetName,
         qualifiedAndroidName: qualifiedAndroidStreakWidgetName,
       );
 
@@ -97,14 +93,11 @@ class WidgetSyncService {
 
       await HomeWidget.saveWidgetData<String>('planner_data', jsonEncode(payload));
       
-      // Update iOS Widget
+      // Update Native Widgets (single unified call for both Android & iOS)
       await HomeWidget.updateWidget(
-        iOSName: iOSPlannerWidgetName,
-      );
-      
-      // Update Android Widget
-      await HomeWidget.updateWidget(
+        name: androidPlannerWidgetName,
         androidName: androidPlannerWidgetName,
+        iOSName: iOSPlannerWidgetName,
         qualifiedAndroidName: qualifiedAndroidPlannerWidgetName,
       );
 

@@ -3,9 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/app_mascot.dart';
-import '../../../../shared/widgets/mascot_painter.dart';
-import '../../../../shared/widgets/mascot_speech_bubble.dart';
 import '../cubit/flashcards_cubit.dart';
 import '../cubit/flashcards_state.dart';
 

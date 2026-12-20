@@ -29,6 +29,13 @@ class OnboardingStep4Page extends StatelessWidget {
     if (curriculum != null) {
       context.read<CurriculumCubit>().applyCurriculum(curriculum);
       context.go(AppRoutes.dashboardPath);
+    } else {
+      final message =
+          onboardingCubit.state.errorMessage ??
+          'Unable to save your curriculum. Please try again.';
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 

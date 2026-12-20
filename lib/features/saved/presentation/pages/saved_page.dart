@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/widgets.dart';
 
 import '../../domain/domain.dart';
 import '../cubit/saved_cubit.dart';

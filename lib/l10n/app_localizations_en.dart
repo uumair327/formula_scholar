@@ -948,28 +948,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalAcceptanceContent =>
-      'By creating an account or using Formaira, you agree to these Terms of Service. If you do not agree, please do not use the service. We may update these terms and will notify you of significant changes.';
+      'By creating an account or using Formula Scholar, you agree to these Terms of Service. If you do not agree, please do not use the service. We may update these terms and will notify you of significant changes.';
 
   @override
   String get legalChanges => 'Changes to This Policy';
 
   @override
   String get legalChangesContent =>
-      'We may update this Privacy Policy from time to time. We will notify you of any material changes through the app and update the effective date. Your continued use of Formaira after changes indicates acceptance of the updated policy.';
+      'We may update this Privacy Policy from time to time. We will notify you of any material changes through the app and update the effective date. Your continued use of Formula Scholar after changes indicates acceptance of the updated policy.';
 
   @override
   String get legalChildrenPrivacy => 'Children\'s Privacy';
 
   @override
   String get legalChildrenPrivacyContent =>
-      'Formaira is designed for students of all ages. For users under 13, we collect only the minimum information necessary for the service. We do not knowingly collect sensitive personal information from children. Parents may contact us to review or delete their child\'s data.';
+      'Formula Scholar is designed for students of all ages. For users under 13, we collect only the minimum information necessary for the service. We do not knowingly collect sensitive personal information from children. Parents may contact us to review or delete their child\'s data.';
 
   @override
   String get legalContact => 'Contact Us';
 
   @override
   String get legalContactContent =>
-      'If you have questions about this Privacy Policy or your data, please contact us through the Help & Support section in the app, or email us at support@umairansari.in.';
+      'If you have questions about this Privacy Policy or your data, please contact us through the Help & Support section in the app, or email us at support@formulascholar.app.';
 
   @override
   String get legalDataStorage => 'Data Storage & Security';
@@ -983,7 +983,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalDisclaimerContent =>
-      'Formaira is an educational aid and should supplement, not replace, formal education. We strive for accuracy but do not guarantee that all content is error-free. We are not liable for academic outcomes based on use of this application.';
+      'Formula Scholar is an educational aid and should supplement, not replace, formal education. We strive for accuracy but do not guarantee that all content is error-free. We are not liable for academic outcomes based on use of this application.';
 
   @override
   String get legalGoverningLaw => 'Governing Law';
@@ -1011,7 +1011,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalIntellectualPropertyContent =>
-      'All content, design, and code within Formaira are protected by intellectual property laws. Educational formulas themselves are in the public domain, but our presentation, explanations, and quiz content are proprietary. You may not reproduce or distribute our content without permission.';
+      'All content, design, and code within Formula Scholar are protected by intellectual property laws. Educational formulas themselves are in the public domain, but our presentation, explanations, and quiz content are proprietary. You may not reproduce or distribute our content without permission.';
 
   @override
   String get legalTermination => 'Termination';
@@ -1032,7 +1032,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalUseOfServiceContent =>
-      'Formaira provides educational tools for learning mathematical and scientific formulas. The service is provided \"as is\" for personal, non-commercial educational use. You agree not to: share your account credentials, use the service for unauthorized purposes, or attempt to reverse-engineer any part of the application.';
+      'Formula Scholar provides educational tools for learning mathematical and scientific formulas. The service is provided \"as is\" for personal, non-commercial educational use. You agree not to: share your account credentials, use the service for unauthorized purposes, or attempt to reverse-engineer any part of the application.';
 
   @override
   String get legalUserAccounts => 'User Accounts';

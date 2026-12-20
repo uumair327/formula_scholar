@@ -286,9 +286,7 @@ service cloud.firestore {
 
       // ─── User document — self-on-create, self-update, admin-delete ──
       allow read: if isAuth();
-      allow create: if request.auth.uid == userId &&
-        request.resource.data.keys().hasAll(['name', 'grade']) &&
-        request.resource.data.name is string;
+      allow create: if isOwner(userId);
       allow update: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
 

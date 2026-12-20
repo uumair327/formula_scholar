@@ -529,12 +529,6 @@ class MascotPainter extends CustomPainter {
   }
 
   void _drawZzz(Canvas canvas, double cx, double cy, double u) {
-    final zPaint = Paint()
-      ..color = primaryColor.withValues(alpha: 0.5)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0 * u
-      ..strokeCap = StrokeCap.round;
-
     final textPainter = TextPainter(
       text: TextSpan(
         text: 'z',
@@ -579,10 +573,6 @@ class MascotPainter extends CustomPainter {
   }
 
   void _drawSparkles(Canvas canvas, double cx, double cy, double u) {
-    final sparklePaint = Paint()
-      ..color = primaryColor
-      ..style = PaintingStyle.fill;
-
     // Small stars around the owl
     _drawStarEye(canvas, cx - 50 * u, cy - 60 * u, 5 * u, primaryColor);
     _drawStarEye(canvas, cx + 50 * u, cy - 55 * u, 4 * u,

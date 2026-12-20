@@ -28,17 +28,17 @@ class LanguageLocalizationPage extends StatelessWidget {
                 const SizedBox(height: AppDimensions.paddingXXL),
                 EntranceWrapper.stagger(
                   index: 0,
-                  child: GlobalLanguageSelector(),
+                  child: const GlobalLanguageSelector(),
                 ),
                 const SizedBox(height: AppDimensions.paddingXL),
                 EntranceWrapper.stagger(
                   index: 1,
-                  child: AdvancedTranslationControls(),
+                  child: const AdvancedTranslationControls(),
                 ),
                 const SizedBox(height: AppDimensions.paddingXL),
                 EntranceWrapper.stagger(
                   index: 2,
-                  child: LocalizationSummaryCard(),
+                  child: const LocalizationSummaryCard(),
                 ),
                 const SizedBox(height: AppDimensions.bottomNavPadding),
               ]),

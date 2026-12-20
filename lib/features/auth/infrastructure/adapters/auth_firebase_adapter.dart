@@ -118,22 +118,56 @@ class AuthFirebaseAdapter implements AuthDataSourcePort {
         final userCredential = await _firebaseAuth.signInWithPopup(provider);
         user = userCredential.user;
       } else {
-        // Trigger the interactive native Google Sign-In flow.
-        final googleAccount = await _googleSignIn.authenticate();
+        if (!_googleSignIn.supportsAuthenticate()) {
+          throw const ServerException(
+            message: 'Google sign-in is unavailable on this device.',
+          );
+        }
 
-        // Obtain the auth details from the authenticated Google account.
-        final googleAuth = googleAccount.authentication;
+        try {
+          // Trigger the interactive native Google Sign-In flow.
+          final googleAccount = await _googleSignIn.authenticate();
 
-        // Create a Firebase credential from the Google ID token.
-        final credential = fb.GoogleAuthProvider.credential(
-          idToken: googleAuth.idToken,
-        );
+          // Obtain the auth details from the authenticated Google account.
+          final googleAuth = googleAccount.authentication;
 
-        // Sign in to Firebase with the Google credential.
-        final userCredential = await _firebaseAuth.signInWithCredential(
-          credential,
-        );
-        user = userCredential.user;
+          // Create a Firebase credential from the Google ID token.
+          final credential = fb.GoogleAuthProvider.credential(
+            idToken: googleAuth.idToken,
+          );
+
+          // Sign in to Firebase with the Google credential.
+          final userCredential = await _firebaseAuth.signInWithCredential(
+            credential,
+          );
+          user = userCredential.user;
+        } on gsi.GoogleSignInException catch (e) {
+          final shouldUseFirebaseFallback =
+              e.code ==
+                  gsi.GoogleSignInExceptionCode.clientConfigurationError ||
+              e.code == gsi.GoogleSignInExceptionCode.canceled;
+
+          AppLogger.warning(
+            'Native Google sign-in failed: code=${e.code}, fallback=$shouldUseFirebaseFallback',
+            tag: AppLogTags.authDataSource,
+          );
+
+          if (!shouldUseFirebaseFallback) {
+            rethrow;
+          }
+
+          // Play Store app-signing certificates can differ from upload/debug
+          // certificates. Firebase's provider flow avoids Credential Manager
+          // package/signing-key validation and keeps sign-in working in that
+          // environment.
+          final provider = fb.GoogleAuthProvider();
+          provider.addScope('email');
+          provider.addScope('profile');
+          final userCredential = await _firebaseAuth.signInWithProvider(
+            provider,
+          );
+          user = userCredential.user;
+        }
       }
 
       if (user == null) {
@@ -160,6 +194,12 @@ class AuthFirebaseAdapter implements AuthDataSourcePort {
     } on gsi.GoogleSignInException catch (e) {
       if (e.code == gsi.GoogleSignInExceptionCode.canceled) {
         throw const ServerException(message: 'Google sign-in was cancelled.');
+      }
+      if (e.code == gsi.GoogleSignInExceptionCode.clientConfigurationError) {
+        throw const ServerException(
+          message:
+              'Google sign-in configuration is incomplete. Please try again later.',
+        );
       }
       AppLogger.error(
         'Google sign-in exception: ${e.code}',

@@ -86,21 +86,19 @@ class MockFeatureFlagService implements FeatureFlagPort {
   bool isDisabled(FeatureFlag flag) => !isEnabled(flag);
 
   @override
-  Map<FeatureFlag, bool> getAllFlags() => flags;
-
-  @override
-  Future<void> setOverride(FeatureFlag flag, bool value) async {
+  void setOverride(FeatureFlag flag, bool value) {
     flags[flag] = value;
   }
 
   @override
-  Future<void> clearOverride(FeatureFlag flag) async {}
+  void clearOverride(FeatureFlag flag) {
+    flags.remove(flag);
+  }
 
   @override
-  Future<void> clearAllOverrides() async {}
-
-  @override
-  Stream<Map<FeatureFlag, bool>> watchFlags() => Stream.value(flags);
+  void clearAllOverrides() {
+    flags.clear();
+  }
 
   @override
   Stream<FeatureFlag> get onFlagChanged => const Stream.empty();

@@ -24,25 +24,25 @@ class SavedSortControls extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     final sortOptions = [
-      _SortOption(
+      const _SortOption(
         label: 'Newest',
         field: 'savedAt',
         direction: SortDirection.desc,
         icon: LucideIcons.sparkles,
       ),
-      _SortOption(
+      const _SortOption(
         label: 'Oldest',
         field: 'savedAt',
         direction: SortDirection.asc,
         icon: LucideIcons.clock,
       ),
-      _SortOption(
+      const _SortOption(
         label: 'Title A-Z',
         field: 'title',
         direction: SortDirection.asc,
         icon: LucideIcons.arrowDown,
       ),
-      _SortOption(
+      const _SortOption(
         label: 'Title Z-A',
         field: 'title',
         direction: SortDirection.desc,

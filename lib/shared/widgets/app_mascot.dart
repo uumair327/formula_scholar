@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/core.dart';
-import 'mascot_painter.dart';
 
 /// Reusable Sigma mascot widget with breathing animation.
 ///

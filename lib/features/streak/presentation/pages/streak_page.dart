@@ -3,8 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/app_mascot.dart';
-import '../../../../shared/widgets/mascot_painter.dart';
 import '../cubit/streak_cubit.dart';
 import '../widgets/streak_calendar.dart';
 

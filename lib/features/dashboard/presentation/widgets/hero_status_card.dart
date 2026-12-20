@@ -6,8 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/app_mascot.dart';
-import '../../../../shared/widgets/mascot_painter.dart';
 
 class HeroStatusCard extends StatefulWidget {
   const HeroStatusCard({
@@ -103,10 +101,10 @@ class _HeroStatusCardState extends State<HeroStatusCard>
                 ),
               ),
             ),
-            Positioned(
+            const Positioned(
               right: -10,
               bottom: -15,
-              child: const AppMascot(
+              child: AppMascot(
                 mood: MascotMood.happy,
                 size: 140,
                 animate: true,

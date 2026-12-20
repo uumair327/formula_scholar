@@ -8,7 +8,6 @@ import 'package:formula_scholar/features/search/presentation/cubit/search_state.
 import 'package:formula_scholar/features/search/presentation/pages/search_page.dart';
 import 'package:formula_scholar/features/search/presentation/widgets/search_result_card.dart';
 import 'package:formula_scholar/l10n/app_localizations.dart';
-import 'package:formula_scholar/shared/widgets/app_mascot.dart';
 
 class FakeSearchCubit extends Cubit<SearchState> implements SearchCubit {
   FakeSearchCubit([super.initialState = const SearchState()]);
@@ -53,10 +52,11 @@ void main() {
             BlocProvider<SearchCubit>.value(value: fakeSearchCubit),
             BlocProvider<CurriculumCubit>.value(value: fakeCurriculumCubit),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+            theme: ThemeData(splashFactory: NoSplash.splashFactory),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: SearchPage(),
+            home: const SearchPage(),
           ),
         ),
       );
@@ -81,10 +81,11 @@ void main() {
             BlocProvider<SearchCubit>.value(value: fakeSearchCubit),
             BlocProvider<CurriculumCubit>.value(value: fakeCurriculumCubit),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+            theme: ThemeData(splashFactory: NoSplash.splashFactory),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: SearchPage(),
+            home: const SearchPage(),
           ),
         ),
       );

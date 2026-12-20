@@ -39,7 +39,7 @@ class MascotSpeechBubble extends StatelessWidget {
             border: Border.all(
               color: colorScheme.outlineVariant.withValues(alpha: 0.3),
             ),
-            boxShadow: [AppShadows.soft],
+            boxShadow: const [AppShadows.soft],
           ),
           child: Text(
             message,

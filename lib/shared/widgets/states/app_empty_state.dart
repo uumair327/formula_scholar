@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/core.dart';
-import '../app_mascot.dart';
-import '../mascot_painter.dart';
-import '../mascot_speech_bubble.dart';
 
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({

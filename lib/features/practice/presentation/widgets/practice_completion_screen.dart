@@ -4,9 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/app_mascot.dart';
-import '../../../../shared/widgets/mascot_painter.dart';
-import '../../../../shared/widgets/mascot_speech_bubble.dart';
 
 import '../cubit/practice_cubit.dart';
 import '../cubit/practice_state.dart';
@@ -37,7 +34,9 @@ class PracticeCompletionScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _buildMascot(context, pct),
-                    const SizedBox(height: AppDimensions.paddingLG),
+                    const SizedBox(height: AppDimensions.paddingMD),
+                    _buildStarRating(context, stars),
+                    const SizedBox(height: AppDimensions.paddingMD),
                     Text(
                       context.l10n.quizCompleteTitle,
                       style: AppTextStyles.headlineLarge.copyWith(

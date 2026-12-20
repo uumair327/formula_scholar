@@ -40,13 +40,28 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     final result = await _getCountries();
     switch (result) {
       case Success(:final data):
-        emit(
-          state.copyWith(
-            status: OnboardingStatus.loaded,
-            countries: data.data,
-            step: OnboardingStep.locationSelection,
-          ),
+        final countries = data.data;
+        final defaultCountry = countries.cast<Country?>().firstWhere(
+          (country) =>
+              country != null &&
+              (country.id.toUpperCase() == 'IN' ||
+                  country.isoCode.toUpperCase() == 'IN' ||
+                  country.name.toLowerCase() == 'india'),
+          orElse: () => null,
         );
+
+        if (defaultCountry != null) {
+          await selectCountry(defaultCountry);
+          emit(state.copyWith(countries: countries));
+        } else {
+          emit(
+            state.copyWith(
+              status: OnboardingStatus.loaded,
+              countries: countries,
+              step: OnboardingStep.locationSelection,
+            ),
+          );
+        }
       case Error(:final failure):
         emit(
           state.copyWith(
@@ -80,10 +95,19 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     switch (result) {
       case Success(:final data):
         if (data.data.isNotEmpty) {
+          final defaultState = country.id.toUpperCase() == 'IN'
+              ? data.data.cast<StateRegion?>().firstWhere(
+                  (stateRegion) =>
+                      stateRegion != null &&
+                      stateRegion.name.toLowerCase().trim() == 'maharashtra',
+                  orElse: () => null,
+                )
+              : null;
           emit(
             state.copyWith(
               status: OnboardingStatus.loaded,
               states: data.data,
+              selectedState: defaultState,
               // Not bumping step in state yet, the UI will handle navigation,
               // or we can bump the step to stateSelection.
               step: OnboardingStep.locationSelection,
@@ -235,6 +259,12 @@ class OnboardingCubit extends Cubit<OnboardingState> {
         tag: AppLogTags.onboardingCubit,
         error: e,
         stackTrace: st,
+      );
+      emit(
+        state.copyWith(
+          status: OnboardingStatus.error,
+          errorMessage: 'Unable to save your curriculum. Please try again.',
+        ),
       );
       return null;
     }

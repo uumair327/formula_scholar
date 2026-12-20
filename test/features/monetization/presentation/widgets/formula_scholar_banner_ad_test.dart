@@ -5,9 +5,6 @@ import 'package:formula_scholar/features/monetization/domain/entities/ad_config.
 import 'package:formula_scholar/features/monetization/domain/entities/ad_density_level.dart';
 import 'package:formula_scholar/features/monetization/domain/entities/premium_tier.dart';
 import 'package:formula_scholar/features/monetization/domain/entities/user_entitlements.dart';
-import 'package:formula_scholar/features/monetization/domain/ports/ad_repository_port.dart';
-import 'package:formula_scholar/features/monetization/domain/ports/ad_service_port.dart';
-import 'package:formula_scholar/features/monetization/domain/ports/premium_repository_port.dart';
 import 'package:formula_scholar/features/monetization/presentation/cubits/ad/ad_cubit.dart';
 import 'package:formula_scholar/features/monetization/presentation/cubits/ad/ad_state.dart';
 import 'package:formula_scholar/features/monetization/presentation/cubits/premium/premium_cubit.dart';

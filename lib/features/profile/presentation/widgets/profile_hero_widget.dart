@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/core.dart';
-import '../../../../shared/widgets/widgets.dart';
 import '../../domain/domain.dart';
 
 /// Profile hero card – gradient card with avatar, name, grade, and Pro badge.

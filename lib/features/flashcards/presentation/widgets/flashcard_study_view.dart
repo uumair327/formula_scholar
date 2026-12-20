@@ -103,7 +103,7 @@ class _FlippableFlashcard extends StatelessWidget {
       duration: AppDurations.animationDefault,
       curve: AppDurations.curvePremium,
       tween: Tween<double>(begin: 0, end: isFlipped ? 180 : 0),
-      builder: (context, val, __) {
+      builder: (context, val, _) {
         final isBack = val >= 90;
         return Transform(
           alignment: Alignment.center,

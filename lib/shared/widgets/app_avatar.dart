@@ -2,8 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/core.dart';
-import 'app_mascot.dart';
-import 'mascot_painter.dart';
 
 /// Reusable circular avatar with cached network image, mascot avatar, placeholder,
 /// and error fallback.

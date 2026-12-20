@@ -6,7 +6,6 @@ import 'package:formula_scholar/features/monetization/domain/entities/ad_density
 import 'package:formula_scholar/features/monetization/domain/entities/ad_placement.dart';
 import 'package:formula_scholar/features/monetization/domain/entities/ad_reward.dart';
 import 'package:formula_scholar/features/monetization/domain/entities/premium_plan.dart';
-import 'package:formula_scholar/features/monetization/domain/entities/premium_tier.dart';
 import 'package:formula_scholar/features/monetization/domain/entities/user_entitlements.dart';
 import 'package:formula_scholar/features/monetization/domain/ports/ad_repository_port.dart';
 import 'package:formula_scholar/features/monetization/domain/ports/ad_service_port.dart';
@@ -106,19 +105,13 @@ class MockFeatureFlagService implements FeatureFlagPort {
   bool isDisabled(FeatureFlag flag) => false;
 
   @override
-  Map<FeatureFlag, bool> getAllFlags() => {};
+  void setOverride(FeatureFlag flag, bool value) {}
 
   @override
-  Future<void> setOverride(FeatureFlag flag, bool value) async {}
+  void clearOverride(FeatureFlag flag) {}
 
   @override
-  Future<void> clearOverride(FeatureFlag flag) async {}
-
-  @override
-  Future<void> clearAllOverrides() async {}
-
-  @override
-  Stream<Map<FeatureFlag, bool>> watchFlags() => const Stream.empty();
+  void clearAllOverrides() {}
 
   @override
   Stream<FeatureFlag> get onFlagChanged => const Stream.empty();

@@ -3,9 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../core/core.dart';
-import 'app_mascot.dart';
-import 'mascot_painter.dart';
-import 'mascot_speech_bubble.dart';
 
 /// 404 / Not Found page displayed when [GoRouter] cannot match a route.
 ///

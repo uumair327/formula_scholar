@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:formula_scholar/core/core.dart';
-import 'package:formula_scholar/shared/widgets/app_mascot.dart';
-import 'package:formula_scholar/shared/widgets/mascot_painter.dart';
-import 'package:formula_scholar/shared/widgets/mascot_speech_bubble.dart';
 
 void main() {
   group('AppMascot Widget Tests', () {

@@ -9,14 +9,14 @@ import '../cubit/dashboard_state.dart';
 import 'widgets.dart';
 
 class DashboardHeroSection extends StatelessWidget {
-  final DashboardState state;
-  final Function(BuildContext, DashboardState) onResume;
 
   const DashboardHeroSection({
     super.key,
     required this.state,
     required this.onResume,
   });
+  final DashboardState state;
+  final Function(BuildContext, DashboardState) onResume;
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +68,9 @@ class DashboardHeroSection extends StatelessWidget {
 }
 
 class DashboardQuickActionsSection extends StatelessWidget {
-  final DashboardState state;
 
   const DashboardQuickActionsSection({super.key, required this.state});
+  final DashboardState state;
 
   @override
   Widget build(BuildContext context) {
@@ -116,9 +116,9 @@ class DashboardQuickActionsSection extends StatelessWidget {
 }
 
 class DashboardFormulaVaultSection extends StatelessWidget {
-  final DashboardState state;
 
   const DashboardFormulaVaultSection({super.key, required this.state});
+  final DashboardState state;
 
   @override
   Widget build(BuildContext context) {
@@ -148,9 +148,9 @@ class DashboardFormulaVaultSection extends StatelessWidget {
 }
 
 class DashboardAnnouncementSection extends StatelessWidget {
-  final DashboardState state;
 
   const DashboardAnnouncementSection({super.key, required this.state});
+  final DashboardState state;
 
   @override
   Widget build(BuildContext context) {
@@ -172,9 +172,9 @@ class DashboardAnnouncementSection extends StatelessWidget {
 }
 
 class DashboardBannersSection extends StatelessWidget {
-  final DashboardState state;
 
   const DashboardBannersSection({super.key, required this.state});
+  final DashboardState state;
 
   @override
   Widget build(BuildContext context) {
@@ -194,9 +194,6 @@ class DashboardBannersSection extends StatelessWidget {
 }
 
 class DashboardAcademicPathSection extends StatelessWidget {
-  final DashboardState state;
-  final void Function(BuildContext, Subject) onSubjectTap;
-  final void Function(BuildContext, DashboardState, Subject) showSubjectAnalytics;
 
   const DashboardAcademicPathSection({
     super.key,
@@ -204,6 +201,9 @@ class DashboardAcademicPathSection extends StatelessWidget {
     required this.onSubjectTap,
     required this.showSubjectAnalytics,
   });
+  final DashboardState state;
+  final void Function(BuildContext, Subject) onSubjectTap;
+  final void Function(BuildContext, DashboardState, Subject) showSubjectAnalytics;
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../../core/core.dart';
 import '../cubit/cubit.dart';
 import 'ai_suggestion_chips.dart';
 
 class EmptyAssistantState extends StatelessWidget {
-  const EmptyAssistantState({required this.onSuggestion});
+  const EmptyAssistantState({super.key, required this.onSuggestion});
 
   final ValueChanged<String> onSuggestion;
 
@@ -81,7 +80,7 @@ class EmptyAssistantState extends StatelessWidget {
 }
 
 class TypingIndicator extends StatefulWidget {
-  const TypingIndicator();
+  const TypingIndicator({super.key});
 
   @override
   State<TypingIndicator> createState() => TypingIndicatorState();
@@ -159,6 +158,7 @@ class TypingIndicatorState extends State<TypingIndicator>
 
 class ChatInputBar extends StatelessWidget {
   const ChatInputBar({
+    super.key,
     required this.controller,
     required this.state,
     required this.onSend,
