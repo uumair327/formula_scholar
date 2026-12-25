@@ -343,6 +343,11 @@ class AuthFirebaseAdapter implements AuthDataSourcePort {
         return 'Too many attempts. Please try again later.';
       case 'network-request-failed':
         return 'Network error. Check your connection.';
+      case 'cancelled':
+      case 'canceled':
+      case 'web-context-cancelled':
+      case 'provider-canceled':
+        return 'Google sign-in was cancelled.';
       default:
         return 'Authentication failed. Please try again.';
     }
