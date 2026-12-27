@@ -81,6 +81,14 @@
         { "fieldPath": "categoryId", "order": "ASCENDING" }
       ]
     },
+    {
+      "collectionGroup": "practice_questions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "audiences", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "topic", "order": "ASCENDING" }
+      ]
+    },
 
     {
       "collectionGroup": "subjects",

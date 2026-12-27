@@ -37,7 +37,7 @@ void main() {
   ];
 
   group('SavedSortControls Widget Tests', () {
-    testWidgets('renders sort category badge and all 4 sort options',
+    testWidgets('renders all 4 sort options without Sort label chip',
         (tester) async {
       final state = SavedState(
         status: SavedStatus.loaded,
@@ -62,7 +62,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Sort'), findsOneWidget);
+      expect(find.text('Sort'), findsNothing);
       expect(find.text('Newest'), findsOneWidget);
       expect(find.text('Oldest'), findsOneWidget);
       expect(find.text('Title A-Z'), findsOneWidget);

@@ -75,7 +75,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navPractice => 'Practice';
 
   @override
-  String get navSaved => 'Formula Vault';
+  String get navSaved => 'Vault';
 
   @override
   String get navProfile => 'Profile';

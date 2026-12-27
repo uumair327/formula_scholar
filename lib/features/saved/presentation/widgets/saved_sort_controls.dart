@@ -21,8 +21,6 @@ class SavedSortControls extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final colorScheme = Theme.of(context).colorScheme;
-
     final sortOptions = [
       const _SortOption(
         label: 'Newest',
@@ -57,40 +55,6 @@ class SavedSortControls extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Sort category badge indicator
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.paddingMD,
-              vertical: AppDimensions.paddingSM,
-            ),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
-              border: Border.all(
-                color: colorScheme.outlineVariant.withValues(alpha: 0.2),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  LucideIcons.arrowDown,
-                  size: AppDimensions.iconXS,
-                  color: colorScheme.primary,
-                ),
-                const SizedBox(width: AppDimensions.paddingXS),
-                Text(
-                  'Sort',
-                  style: AppTextStyles.labelSmall.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppDimensions.paddingMD),
           // Sort pills
           ...sortOptions.map((opt) {
             final isSelected =

@@ -43,7 +43,7 @@ void main() {
   ];
 
   group('VaultSubjectFilter Widget Tests', () {
-    testWidgets('renders Subject indicator, All pill, and individual subjects with counts',
+    testWidgets('renders All pill and individual subjects without Subject label chip',
         (tester) async {
       final state = SavedState(
         status: SavedStatus.loaded,
@@ -66,7 +66,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Subject'), findsOneWidget);
+      expect(find.text('Subject'), findsNothing);
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Algebra'), findsOneWidget);
       expect(find.text('Physics'), findsOneWidget);

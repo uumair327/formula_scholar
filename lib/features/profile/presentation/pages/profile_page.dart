@@ -4,11 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/core.dart';
-import '../../../auth/auth.dart';
 import '../../../monetization/monetization.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
-import '../widgets/account/delete_account_dialog.dart';
+import '../utils/profile_settings_navigator.dart';
 import '../widgets/profile_hero_widget.dart';
 import '../widgets/profile_insights_sheet.dart';
 import '../widgets/progress_stats_widget.dart';
@@ -95,12 +94,6 @@ class ProfilePage extends StatelessWidget {
                                 final preferences = allItems.where((item) =>
                                     ['notifications', 'language', 'appearance']
                                         .contains(item.id)).toList();
-                                        
-                                final supportInfo = allItems.where((item) =>
-                                    ['help', 'about'].contains(item.id)).toList();
-                                    
-                                final dangerZone = allItems.where((item) =>
-                                    ['logout'].contains(item.id)).toList();
 
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +105,10 @@ class ProfilePage extends StatelessWidget {
                                       startIndex: 3,
                                       onDarkModeToggle: () {},
                                       onItemTapped: (id) =>
-                                          _handleSettingsNavigation(context, id),
+                                          handleProfileSettingsNavigation(
+                                            context,
+                                            id,
+                                          ),
                                     ),
                                     const SizedBox(height: AppDimensions.paddingXXL),
                                     SettingsListWidget(
@@ -124,27 +120,10 @@ class ProfilePage extends StatelessWidget {
                                         context.read<ThemeCubit>().toggleTheme();
                                       },
                                       onItemTapped: (id) =>
-                                          _handleSettingsNavigation(context, id),
-                                    ),
-                                    const SizedBox(height: AppDimensions.paddingXXL),
-                                    SettingsListWidget(
-                                      title: context.l10n.supportAndAbout,
-                                      items: supportInfo,
-                                      isDarkMode: themeState.isDarkMode,
-                                      startIndex: 12,
-                                      onDarkModeToggle: () {},
-                                      onItemTapped: (id) =>
-                                          _handleSettingsNavigation(context, id),
-                                    ),
-                                    const SizedBox(height: AppDimensions.paddingXXL),
-                                    SettingsListWidget(
-                                      title: context.l10n.dangerZone,
-                                      items: dangerZone,
-                                      isDarkMode: themeState.isDarkMode,
-                                      startIndex: 15,
-                                      onDarkModeToggle: () {},
-                                      onItemTapped: (id) =>
-                                          _handleSettingsNavigation(context, id),
+                                          handleProfileSettingsNavigation(
+                                            context,
+                                            id,
+                                          ),
                                     ),
                                   ],
                                 );
@@ -216,7 +195,7 @@ class ProfilePage extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppDimensions.radiusMD),
           ),
           child: IconButton(
-            onPressed: () => context.push(AppRoutes.accountInfoPath),
+            onPressed: () => context.push(AppRoutes.settingsPath),
             icon: Icon(
               LucideIcons.settings,
               color: colorScheme.onSurfaceVariant,
@@ -226,56 +205,5 @@ class ProfilePage extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  /// Routes settings item taps to the appropriate page or action.
-  void _handleSettingsNavigation(BuildContext context, String id) {
-    switch (id) {
-      case 'account':
-        context.push(AppRoutes.accountInfoPath);
-        return;
-      case 'bookmarks':
-        StatefulNavigationShell.of(context).goBranch(3);
-        return;
-      case 'study_planner':
-        context.pushNamed(AppRoutes.studyPlannerName);
-        return;
-      case 'achievements':
-        context.pushNamed(AppRoutes.achievementsName);
-        return;
-      case 'notifications':
-        context.push(AppRoutes.notificationsPath);
-        return;
-      case 'language':
-        context.push(AppRoutes.languageLocalizationPath);
-        return;
-      case 'help':
-        context.push(AppRoutes.helpSupportPath);
-        return;
-      case 'about':
-        context.push(AppRoutes.aboutAppPath);
-        return;
-      case 'change_password':
-        final state = context.read<ProfileCubit>().state;
-        showForgotPasswordDialog(context, state.profile?.email ?? '');
-        return;
-      case 'logout':
-        _handleLogout(context);
-        return;
-      case 'delete_account':
-        DeleteAccountDialog.show(context);
-        return;
-      default:
-        return;
-    }
-  }
-
-  /// Handles sign-out via [AuthCubit] resolved from DI.
-  Future<void> _handleLogout(BuildContext context) async {
-    await context.read<AuthCubit>().signOut();
-    if (context.mounted) {
-      context.read<CurriculumCubit>().clear();
-      context.go(AppRoutes.loginPath);
-    }
   }
 }

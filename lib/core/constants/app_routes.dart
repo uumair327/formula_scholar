@@ -93,6 +93,10 @@ abstract final class AppRoutes {
   static const String formulaDetailName = 'formulaDetail';
 
   // ──────────────────────── Profile Sub-Routes ───────────────
+  /// Settings page (Support, About, Danger Zone).
+  static const String settingsPath = '/profile/settings';
+  static const String settingsName = 'settings';
+
   /// Account Information page.
   static const String accountInfoPath = '/profile/account';
   static const String accountInfoName = 'accountInfo';

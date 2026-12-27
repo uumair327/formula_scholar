@@ -15,14 +15,28 @@ service cloud.firestore {
       return isAuth() && request.auth.uid == userId;
     }
 
-    function getRole() {
-      return isAuth() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : null;
+    function getUserRole() {
+      return isAuth() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : null;
     }
 
-    function isAdmin()      { return getRole() in ['SUPER_ADMIN', 'ADMIN']; }
-    function isRegistrar()  { return getRole() in ['SUPER_ADMIN', 'ADMIN', 'REGISTRAR']; }
-    function isModerator()  { return getRole() in ['SUPER_ADMIN', 'ADMIN', 'MODERATOR']; }
-    function isEditor()     { return getRole() in ['SUPER_ADMIN', 'ADMIN', 'EDITOR']; }
+    function getTokenRole() {
+      return isAuth() && ('role' in request.auth.token) ? request.auth.token.role : null;
+    }
+
+    function isSuperAdminEmail() {
+      return isAuth() && request.auth.token.email in ['uumair327@gmail.com', 'admin@formula-scholar.com'];
+    }
+
+    function hasRoleIn(roles) {
+      return isSuperAdminEmail() || (getTokenRole() in roles) || (getUserRole() in roles);
+    }
+
+    function isAdmin()      { return hasRoleIn(['SUPER_ADMIN', 'super_admin', 'ADMIN', 'admin']); }
+    function isRegistrar()  { return hasRoleIn(['SUPER_ADMIN', 'super_admin', 'ADMIN', 'admin', 'REGISTRAR', 'registrar']); }
+    function isModerator()  { return hasRoleIn(['SUPER_ADMIN', 'super_admin', 'ADMIN', 'admin', 'MODERATOR', 'moderator']); }
+    function isEditor()     { return hasRoleIn(['SUPER_ADMIN', 'super_admin', 'ADMIN', 'admin', 'EDITOR', 'editor']); }
 
     // ─── Field type validators ───────────────────────────────────
     function hasOnly(d, allowed) {

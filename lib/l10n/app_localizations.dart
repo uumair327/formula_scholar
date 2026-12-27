@@ -231,7 +231,7 @@ abstract class AppLocalizations {
   /// No description provided for @navSaved.
   ///
   /// In en, this message translates to:
-  /// **'Formula Vault'**
+  /// **'Vault'**
   String get navSaved;
 
   /// No description provided for @navProfile.

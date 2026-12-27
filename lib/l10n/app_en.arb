@@ -24,7 +24,7 @@
   "navHome": "Home",
   "navSubjects": "Subjects",
   "navPractice": "Practice",
-  "navSaved": "Formula Vault",
+  "navSaved": "Vault",
   "navProfile": "Profile",
   "labelsLocalizationTitle": "App label localization",
   "labelsLocalizationSubtitle": "Control app labels and backend content language independently",

@@ -39,7 +39,6 @@ class VaultSubjectFilter extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        final colorScheme = Theme.of(context).colorScheme;
         final cubit = context.read<SavedCubit>();
         final selected = state.selectedSubjectFilter;
         final totalCount = state.bookmarks.length + state.chapters.length;
@@ -51,41 +50,6 @@ class VaultSubjectFilter extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Filter label badge
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimensions.paddingMD,
-                  vertical: AppDimensions.paddingSM,
-                ),
-                decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
-                  border: Border.all(
-                    color: colorScheme.outlineVariant.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      LucideIcons.layers,
-                      size: AppDimensions.iconXS,
-                      color: colorScheme.secondary,
-                    ),
-                    const SizedBox(width: AppDimensions.paddingXS),
-                    Text(
-                      'Subject',
-                      style: AppTextStyles.labelSmall.copyWith(
-                        color: colorScheme.secondary,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppDimensions.paddingMD),
-
               // "All" filter pill
               _SubjectPill(
                 label: context.l10n.vaultFilterAll,

@@ -9,6 +9,19 @@ import '../../constants/constants.dart';
 List<GoRoute> profileSubRoutes() {
   return [
     GoRoute(
+      path: AppRoutes.settingsPath,
+      name: AppRoutes.settingsName,
+      pageBuilder: (context, state) {
+        return AppPageTransitions.fadeTransition(
+          state: state,
+          child: BlocProvider(
+            create: (_) => getIt<ProfileCubit>(),
+            child: const SettingsPage(),
+          ),
+        );
+      },
+    ),
+    GoRoute(
       path: AppRoutes.accountInfoPath,
       name: AppRoutes.accountInfoName,
       pageBuilder: (context, state) {

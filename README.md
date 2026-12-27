@@ -122,8 +122,31 @@ flutter pub get
 # 3. Generate DI code
 dart run build_runner build --delete-conflicting-outputs
 
-# 4. Run the app
-flutter run
+# 4. Launch an emulator (optional, if no device is connected)
+flutter emulators --launch Medium_Phone_API_36.0
+
+# 5. Run the app (Development / UAT flavor)
+flutter run --flavor uat -t lib/main_uat.dart
+```
+
+### Run & Build Commands (Flavors)
+
+This project uses `uat` (development) and `prod` (production) flavors:
+
+```bash
+# List connected devices / available emulators
+flutter devices
+flutter emulators
+
+# Run Development (UAT) on emulator
+flutter run -d emulator-5554 --flavor uat -t lib/main_uat.dart
+
+# Run Production flavor on connected device
+flutter run --flavor prod -t lib/main_prod.dart
+
+# Build Production Release APK & Android App Bundle (AAB)
+flutter build apk --release --flavor prod -t lib/main_prod.dart
+flutter build appbundle --release --flavor prod -t lib/main_prod.dart
 ```
 
 ### Environment Setup
